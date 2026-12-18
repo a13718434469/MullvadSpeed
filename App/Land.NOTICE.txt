@@ -1,0 +1,17 @@
+Made with Natural Earth. The geographic data is in the public domain.
+https://www.naturalearthdata.com/about/terms-of-use/
+
+Land.bin is an equirectangular land mask derived from the Natural Earth
+geography in the locally installed Mullvad VPN 2026.5 land mesh. The
+raster contains no political boundaries, UI imagery, or original mesh.
+Mullvad's mesh source and geographic projection are documented here.
+https://github.com/mullvad/globe-mesh-builder
+https://github.com/mullvad/globe-mesh-builder/blob/main/src/geo.rs
+
+The local mesh omits Antarctica. Its coastline was supplemented with
+Natural Earth 1:110m coordinates via the PublicaMundi GeoJSON mirror.
+https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson
+https://github.com/PublicaMundi/MappingAPI/blob/master/data/geojson/countries.geojson
+
+1440 x 720, north to south, west edge -180 degrees, MSB first, land = 1.
+The data is for display only.

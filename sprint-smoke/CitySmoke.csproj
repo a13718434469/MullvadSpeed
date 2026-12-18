@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <RollForward>LatestMajor</RollForward>
+    <AppDllDir>$(MSBuildThisFileDirectory)..\publish</AppDllDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MullvadSpeed"><HintPath>$(AppDllDir)\MullvadSpeed.dll</HintPath></Reference>
+    <Reference Include="MullvadSpeed.Core"><HintPath>$(AppDllDir)\MullvadSpeed.Core.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>
