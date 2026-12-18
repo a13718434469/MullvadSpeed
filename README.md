@@ -1,6 +1,6 @@
 # MullvadSpeed
 
-[简体中文](README.zh-CN.md) · [Privacy and network activity](PRIVACY.md)
+[简体中文](README.zh-CN.md) · [Privacy and network activity](PRIVACY.md) · [GPL-3.0-only](LICENSE)
 
 An unofficial Windows tray companion for Mullvad VPN. Compare actual downloads through the official client, explore a city on the globe, or pin a relay so the assistant leaves it alone. The interface is in Simplified Chinese.
 
@@ -66,8 +66,10 @@ dotnet run --project .\Tests\MullvadSpeed.Tests.csproj -c Release
 .\sprint-smoke\Render.ps1
 ```
 
-This is a private development build. Offline checks cover simulated switching, cancellation, rollback, scoring, pinning and UI behavior. Live ICMP routing, real relay changes, recovery under real failure and installation on a clean PC still require separate validation. See [privacy, safeguards and data flow](PRIVACY.md) before testing.
+This is a development build. Offline checks cover simulated switching, cancellation, rollback, scoring, pinning and UI behavior. Live ICMP routing, real relay changes, recovery under real failure and installation on a clean PC still require separate validation. See [privacy, safeguards and data flow](PRIVACY.md) before testing.
 
-## Project status
+## License
 
-Independent project, unaffiliated with Mullvad. No open-source license has been granted for the project code. Geographic data provenance is recorded in [Land.NOTICE.txt](App/Land.NOTICE.txt).
+MullvadSpeed is an independent project, unaffiliated with Mullvad. The project code is licensed under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). You may use, modify and redistribute it under those terms. The software comes without warranty.
+
+When distributing a Windows build, include the license and make the corresponding source available as required by the GPL. Geographic data is in the public domain. See [Land.NOTICE.txt](App/Land.NOTICE.txt) for attribution and provenance.

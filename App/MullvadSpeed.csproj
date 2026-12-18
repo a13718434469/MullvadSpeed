@@ -19,5 +19,6 @@
     <ProjectReference Include="../Core/MullvadSpeed.Core.csproj" />
     <EmbeddedResource Include="Land.bin" LogicalName="MullvadSpeed.Land.bin" />
     <None Update="Land.NOTICE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

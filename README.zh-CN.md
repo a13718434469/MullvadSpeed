@@ -1,6 +1,6 @@
 # MullvadSpeed
 
-[English](README.md) · [隐私与联网说明](PRIVACY.md)
+[English](README.md) · [隐私与联网说明](PRIVACY.md) · [GPL-3.0-only](LICENSE)
 
 非官方 Windows 托盘助手，配合已安装的 Mullvad VPN 使用。点地球上的城市，比较不同节点的真实下载表现，或者固定一个节点，暂停自动选择。
 
@@ -69,4 +69,10 @@ dotnet run --project .\Tests\MullvadSpeed.Tests.csproj -c Release
 .\sprint-smoke\Render.ps1
 ```
 
-这是私有开发版。真实 Ping 路径、节点切换、故障恢复及干净系统安装仍待单独验收。本项目与 Mullvad 官方无隶属关系，暂未授予项目代码开源许可。地图数据来源见 [Land.NOTICE.txt](App/Land.NOTICE.txt)。
+这是开发版。真实 Ping 路径、节点切换、故障恢复及干净系统安装仍待单独验收。
+
+## 许可证
+
+MullvadSpeed 是独立项目，与 Mullvad 官方无隶属关系。项目代码采用 [GNU 通用公共许可证第 3 版](LICENSE)（`GPL-3.0-only`，仅限第 3 版）。您可以按该许可使用、修改和再分发本项目。软件不提供担保。
+
+分发 Windows 程序包时，请随附许可证，并依照 GPL 要求提供对应版本的源码。地图地理数据属于公有领域，来源见 [Land.NOTICE.txt](App/Land.NOTICE.txt)。
