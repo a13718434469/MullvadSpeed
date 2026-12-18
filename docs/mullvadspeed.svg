@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<title>MullvadSpeed</title>
+<defs>
+  <linearGradient id="globe" x1="0.23" y1="0.02" x2="0.79" y2="0.96">
+    <stop stop-color="#62ffe0"/><stop offset="0.34" stop-color="#0be1cb"/><stop offset="0.67" stop-color="#1099ed"/><stop offset="1" stop-color="#3650e5"/>
+  </linearGradient>
+  <linearGradient id="back" x1="0.12" y1="0.16" x2="0.81" y2="0.95">
+    <stop stop-color="#143961"/><stop offset="0.6" stop-color="#071d43"/><stop offset="1" stop-color="#101440"/>
+  </linearGradient>
+  <linearGradient id="wing" x1="0.1" y1="0.3" x2="0.91" y2="0.5">
+    <stop stop-color="#c5ffff"/><stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+  <linearGradient id="fold" x1="0.1" y1="0.99" x2="0.94" y2="0.23">
+    <stop stop-color="#56dce8"/><stop offset="0.43" stop-color="#9ffbf9"/><stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+</defs>
+<circle cx="124" cy="128" r="110" fill="url(#back)"/>
+<path fill="url(#globe)" d="M20 163.83A110 110 0 0 1 197.9 46.52L162.7 67.28A72 72 0 0 0 52.4 135.58Z M39.74 198.7C124 186 189 144 228.9 94.9A110 110 0 0 1 39.74 198.7Z"/>
+<path fill="url(#back)" stroke="#0c2350" stroke-width="6" stroke-linejoin="round" d="M5 201L99 94L128 111L247 38Q184 147 75 176L131 131Z"/>
+<path fill="url(#wing)" d="M5 201L99 94L128 111L247 38Q184 147 75 176L131 131Z"/><path fill="url(#fold)" d="M75 176L131 131L247 38Q184 147 75 176Z"/>
+</svg>

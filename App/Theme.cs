@@ -68,23 +68,26 @@ internal static class Theme
     internal static void Glyph(Graphics g, string icon, float size, Color color, float x, float y, float width, float height) =>
         Text(g, icon, size, color, x, y, width, height, center: true, face: "Segoe MDL2 Assets");
 
-    internal static void Planet(Graphics g, float x, float y, float size)
+    internal static Icon LoadIcon(int pixels)
+    {
+        using var stream = typeof(Theme).Assembly.GetManifestResourceStream("MullvadSpeed.SpeedGauge.ico")
+            ?? throw new InvalidOperationException("Application icon resource missing.");
+        using var frame = new Icon(stream, pixels, pixels);
+        return (Icon)frame.Clone();
+    }
+
+    private static readonly Lazy<Bitmap> BrandImage = new(() =>
+    {
+        using var icon = LoadIcon(96);
+        return icon.ToBitmap();
+    });
+
+    internal static void DrawBrand(Graphics g, float x, float y, float size)
     {
         var state = g.Save();
-        g.TranslateTransform(x, y);
-        g.ScaleTransform(size / 40, size / 40);
-        g.RotateTransform(-27);
-        using var outer = new Pen(Mint, 2.6f);
-        using var orbit = new Pen(White, 2.1f);
-        using var brush = new LinearGradientBrush(new Point(-10, -14), new Point(11, 16), Mint, Color.FromArgb(23, 121, 188));
-        using var night = new SolidBrush(Base);
-        g.DrawEllipse(orbit, -21, -6.5f, 42, 13);
-        g.FillEllipse(brush, -14, -14, 28, 28);
-        g.FillEllipse(night, -10, -11, 25, 24);
-        g.DrawArc(outer, -14, -14, 28, 28, 32, 121);
-        g.DrawArc(orbit, -21, -6.5f, 42, 13, 0, 180);
-        using var star = new SolidBrush(Mint);
-        g.FillEllipse(star, 3, -14, 6, 6);
+        g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+        g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+        g.DrawImage(BrandImage.Value, x - size / 2, y - size / 2, size, size);
         g.Restore(state);
     }
 }
@@ -285,7 +288,7 @@ internal sealed class NavigationBar : Panel
         var g = e.Graphics;
         float s = Math.Min(Width / 895f, DeviceDpi / 96f);
         g.SmoothingMode = SmoothingMode.AntiAlias;
-        Theme.Planet(g, 47 * s, Height * .5f, 38 * s);
+        Theme.DrawBrand(g, 47 * s, Height * .5f, 43 * s);
         Theme.Text(g, "Mullvad Speed", 19 * s, Theme.White, 76 * s, 0, 158 * s, Height, true, face: Theme.Latin);
         var color = _mode.Contains("待授权") ? Theme.Amber : _mode.Contains("全自动") ? Theme.Lilac :
             _mode.Contains("手动") ? Theme.Sky : Theme.Mint;

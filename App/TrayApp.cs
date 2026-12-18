@@ -25,6 +25,7 @@ public sealed partial class TrayApp : ApplicationContext
     private readonly Engine engine;
     private readonly Form window;
     private readonly Icon icon;
+    private readonly Icon trayIcon;
     private readonly NotifyIcon tray;
     private readonly ContextMenuStrip trayMenu = new();
     private readonly System.Windows.Forms.Timer timer = new() { Interval = 1500 };
@@ -74,7 +75,8 @@ public sealed partial class TrayApp : ApplicationContext
     public TrayApp(Engine engine, bool startHidden = false)
     {
         this.engine = engine;
-        icon = CreateIcon();
+        icon = Theme.LoadIcon(SystemInformation.IconSize.Width);
+        trayIcon = Theme.LoadIcon(SystemInformation.SmallIconSize.Width);
         window = new Form
         {
             Text = "Mullvad 节点优选助手",
@@ -114,7 +116,7 @@ public sealed partial class TrayApp : ApplicationContext
 
         trayMenu.Items.Add("打开仪表盘", null, (_, _) => ShowWindow());
         trayMenu.Items.AddRange(new ToolStripItem[] { trayRun, trayVerifyRecovery, trayRestore, trayStop, trayMonitor, new ToolStripSeparator(), trayExit });
-        tray = new NotifyIcon { Icon = icon, Text = "Mullvad 节点优选助手", ContextMenuStrip = trayMenu, Visible = true };
+        tray = new NotifyIcon { Icon = trayIcon, Text = "Mullvad 节点优选助手", ContextMenuStrip = trayMenu, Visible = true };
         tray.MouseClick += (_, args) =>
         {
             if (args.Button == MouseButtons.Left) ShowWindow();
@@ -738,6 +740,7 @@ public sealed partial class TrayApp : ApplicationContext
             timer.Dispose();
             tray.Visible = false;
             tray.Dispose();
+            trayIcon.Dispose();
             trayMenu.Dispose();
             window.Dispose();
             icon.Dispose();
@@ -848,9 +851,6 @@ public sealed partial class TrayApp : ApplicationContext
         MinimumWidth = minimum,
         SortMode = DataGridViewColumnSortMode.NotSortable
     });
-
-    private static Icon CreateIcon() => Icon.ExtractAssociatedIcon(Application.ExecutablePath)
-        ?? (Icon)SystemIcons.Application.Clone();
 
     [DllImport("user32.dll", ExactSpelling = true)]
     private static extern bool IsWindowVisible(IntPtr handle);

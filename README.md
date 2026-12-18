@@ -1,4 +1,5 @@
-# MullvadSpeed
+<p align="center"><img src="docs/mullvadspeed.svg" width="104" height="104" alt=""></p>
+<h1 align="center">MullvadSpeed</h1>
 
 [简体中文](README.zh-CN.md) · [Privacy and network activity](PRIVACY.md) · [GPL-3.0-only](LICENSE)
 

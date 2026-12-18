@@ -18,6 +18,7 @@
   <ItemGroup>
     <ProjectReference Include="../Core/MullvadSpeed.Core.csproj" />
     <EmbeddedResource Include="Land.bin" LogicalName="MullvadSpeed.Land.bin" />
+    <EmbeddedResource Include="SpeedGauge.ico" LogicalName="MullvadSpeed.SpeedGauge.ico" />
     <None Update="Land.NOTICE.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
